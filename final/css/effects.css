@@ -1,0 +1,224 @@
+/* 閱讀進度條 */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 5px;
+  background: linear-gradient(
+    90deg, #829BC7, #C5A6E8, #F3C5DF
+  );
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* 首頁星芒裝飾 */
+.hero-title {
+  position: relative;
+}
+
+.hero-title::before,
+.hero-title::after {
+  position: absolute;
+  color: #DCE3FF;
+  pointer-events: none;
+  animation: star-float 4s ease-in-out infinite;
+}
+
+.hero-title::before {
+  content: "✦";
+  top: -150px;
+  left: 5%;
+  font-size: 36px;
+}
+
+.hero-title::after {
+  content: "✧";
+  bottom: -30px;
+  right: 5%;
+  font-size: 48px;
+  animation-delay: 1s;
+}
+
+@keyframes star-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-10px) rotate(15deg);
+    opacity: 0.5;
+  }
+}
+
+/* 重點數據卡片 */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 10px;
+  border-radius: 12px;
+  background: #ede9f0;
+  color: #54266d;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.stat-number {
+  display: block;
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: -1px;
+}
+
+.stat-number small {
+  font-size: 0.4em;
+  margin-left: 4px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* 男團代表色 */
+.stat-boy {
+  background: #e3ebf3;
+  color: #365C87;
+}
+
+/* 女團代表色 */
+.stat-girl {
+  background: #ebe3f0;
+  color: #753696;
+}
+
+/* 整體趨勢 */
+.stat-summary {
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  background: #ede9f0;
+  color: #54266d;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* 滑鼠移入效果 */
+.stat-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px #00000015;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-box {
+    transition: none;
+  }
+
+  .stat-box:hover {
+    transform: none;
+  }
+}
+
+#cursor-glow {
+  position: fixed;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(197, 166, 232, 0.20) 0%,
+    rgba(197, 166, 232, 0.10) 25%,
+    rgba(197, 166, 232, 0.030) 50%,
+    transparent 75%
+  );
+  filter: blur(12px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 100;
+}
+
+@media (hover: none),
+       (prefers-reduced-motion: reduce) {
+  #cursor-glow {
+    display: none;
+  }
+}
+
+/* 手機版裝飾調整 */
+@media (max-width: 600px) {
+  .hero::after {
+    width: 70px;
+    height: 70px;
+    opacity: 0.4;
+  }
+}
+
+/* 減少動態效果 */
+@media (prefers-reduced-motion: reduce) {
+  .hero::after,
+  .hero-kicker::before {
+    animation: none;
+  }
+}
+
+/* 背景介紹：專輯風格角落裝飾 */
+#setting .block-inner {
+  --corner-color: #B49ACF;
+  --corner-size: 22px;
+  --corner-thickness: 2px;
+  --corner-offset: 2px;
+
+  padding: 35px;
+  box-sizing: border-box;
+
+  background-image:
+    linear-gradient(var(--corner-color), var(--corner-color)),
+    linear-gradient(var(--corner-color), var(--corner-color)),
+    linear-gradient(var(--corner-color), var(--corner-color)),
+    linear-gradient(var(--corner-color), var(--corner-color)),
+    linear-gradient(var(--corner-color), var(--corner-color)),
+    linear-gradient(var(--corner-color), var(--corner-color)),
+    linear-gradient(var(--corner-color), var(--corner-color)),
+    linear-gradient(var(--corner-color), var(--corner-color));
+
+  background-size:
+    var(--corner-size) var(--corner-thickness),
+    var(--corner-thickness) var(--corner-size),
+    var(--corner-size) var(--corner-thickness),
+    var(--corner-thickness) var(--corner-size),
+    var(--corner-size) var(--corner-thickness),
+    var(--corner-thickness) var(--corner-size),
+    var(--corner-size) var(--corner-thickness),
+    var(--corner-thickness) var(--corner-size);
+
+  background-position:
+    top var(--corner-offset) left var(--corner-offset),
+    top var(--corner-offset) left var(--corner-offset),
+    top var(--corner-offset) right var(--corner-offset),
+    top var(--corner-offset) right var(--corner-offset),
+    bottom var(--corner-offset) left var(--corner-offset),
+    bottom var(--corner-offset) left var(--corner-offset),
+    bottom var(--corner-offset) right var(--corner-offset),
+    bottom var(--corner-offset) right var(--corner-offset);
+
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 600px) {
+  #setting .block-inner {
+    --corner-size: 15px;
+    --corner-offset: 5px;
+    padding: 25px;
+  }
+}

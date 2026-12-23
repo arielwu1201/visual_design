@@ -30,6 +30,7 @@
   <!-- ✏️ 網頁摘要（分享到社群時會顯示） -->
   <meta name="description" content="從數據看偶像出道年齡分布與趨勢，揭露 KPOP 團體的年齡秘密。">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/effects.css">
 </head>
 <body>
   
@@ -41,25 +42,24 @@
     <!-- ✏️ 換成你的圖片；alt 用一句話描述圖片內容 -->
     <!-- 圖片焦點：如果手機版裁掉了重點，在 header 加上 style="--focus: 30% center"（左右%、上下） -->
     <figure class="hero-media">
-      <img
-        src="images/hero.jpg"
-        alt="請用一句話描述這張圖片的內容"
-        fetchpriority="high">
+      <video class="slideVideo" autoplay muted loop playsinline preload="metadata">
+          <source src="images/hero.mp4" type="video/mp4">
+      </video>
     </figure>
 
     <div class="hero-content">
       <!-- ✏️ 專題名稱或分類 -->
-      <p class="hero-kicker">視覺設計期末專題｜KPOP團體出道年齡</p>
+      <p class="hero-kicker">視覺設計期末專題｜K-POP團體出道年齡</p>
       <!-- ✏️ 大標 -->
-      <h1 class="hero-title">KPOP團體出道年齡揭密
+      <h1 class="hero-title">K-POP團體出道年齡揭密
       </h1>
       <!-- ✏️ 小標 -->
-      <p class="hero-sub">你的偶像幾歲出道？從181個團體數據，看偶像出道年齡分布與趨勢，揭露KPOP團體的年齡秘密。</p>
+      <p class="hero-sub">你的偶像幾歲出道？從181個團體數據，看偶像出道年齡分布與趨勢，揭露K-POP團體的年齡秘密！</p>
       <a class="scroll-cue" href="#setting">往下捲動 ↓</a>
     </div>
 
     <!-- ✏️ 圖片來源（自己拍的也寫「作者自攝」） -->
-    <p class="hero-credit">圖片來源：pinterest</p>
+    <p class="hero-credit">圖片來源：Adobe Stock</p>
   </header>
 
   <main>
@@ -163,9 +163,21 @@
         <!-- ③ Q1 描述現況：建立基準，「一般情況是這樣」 -->
         <article class="step" data-step="0">
           <div class="step-card">
-            <p class="label">Q1｜描述現況</p>
+            <p class="label">✦ TRACK 01｜年齡分布</p>
             <!-- ✏️ 標題直接寫結論，不要寫「圖表一」 -->
             <h2>近半數團體的平均出道年齡落在18-20歲</h2>
+            <!-- 重點數據 -->
+            <div class="stat-grid">
+              <div class="stat-box">
+                <span class="stat-number">18–20<small>歲</small></span>
+                <span class="stat-label">主要出道年齡區間</span>
+              </div>
+
+              <div class="stat-box">
+                <span class="stat-number">≈50%</span>
+                <span class="stat-label">占整體團體比例</span>
+              </div>
+            </div>
             <!-- ✏️ 說明 -->
             <p>根據統計，18-20歲是KPOP團體出道年齡的集中區間，占整體將近50%。整體平均數為19.43歲，中位數為19.26歲，顯示團體的平均出道年齡主要集中在19歲左右。</p>
             <!-- ✏️ 轉場句：把讀者帶到下一個問題。這句最常被省略，但最重要 -->
@@ -177,9 +189,22 @@
         <!-- ④ Q2 比較差異：出現轉折，「但是這裡不一樣」 -->
         <article class="step" data-step="1">
           <div class="step-card">
-            <p class="label">Q2｜比較差異</p>
+            <p class="label">✦ TRACK 02｜男女團差異</p>
             <!-- ✏️ -->
             <h2>男團的出道年齡略高於女團</h2>
+            <div class="stat-grid">
+              <div class="stat-box stat-boy">
+                <span class="stat-label">BOY GROUP</span>
+                <span class="stat-number">19.39</span>
+                <span class="stat-label">男團中位數（歲）</span>
+              </div>
+
+              <div class="stat-box stat-girl">
+                <span class="stat-label">GIRL GROUP</span>
+                <span class="stat-number">18.95</span>
+                <span class="stat-label">女團中位數（歲）</span>
+              </div>
+            </div>
             <p>男團平均出道年齡略高於女團，兩者的中位數分別為19.39歲與18.95歲。從箱型圖也能看出，男團的平均出道年齡分布範圍較廣，但整體而言，男女團的年齡區間仍有不少重疊。</p>
             <!-- ✏️ 轉場句 -->
             <p class="transition">如果將時間拉長至2003年，男女團的出道年齡又分別出現了什麼變化？</p>
@@ -189,9 +214,24 @@
         <!-- ⑤ Q3 趨勢或關係：關鍵發現 Aha Moment -->
         <article class="step" data-step="2">
           <div class="step-card">
-            <p class="label">Q3｜趨勢或關係</p>
+            <p class="label">✦ TRACK 03｜歷年趨勢</p>
             <!-- ✏️ -->
             <h2>整體微幅上升，男女團卻呈現不同趨勢</h2>
+            <div class="stat-grid">
+              <div class="stat-box stat-boy">
+                <span class="stat-label">男團趨勢</span>
+                <span class="stat-number">↗ 上升</span>
+              </div>
+
+              <div class="stat-box stat-girl">
+                <span class="stat-label">女團趨勢</span>
+                <span class="stat-number">↘ 下降</span>
+              </div>
+            </div>
+
+            <div class="stat-summary">
+              2003–2024 ｜ 整體微幅上升 ↗
+            </div>
             <p>從2003至2024年的趨勢線來看，男團的平均出道年齡呈現上升趨勢，女團則呈現微幅下降的趨勢。雖然兩者的變化方向不同，但整體平均出道年齡仍呈現緩步上升的趨勢。</p>
             <p>這表示在本研究的樣本中，偶像出道年齡並非一致地朝年輕化發展。不過，僅憑年齡與年份的關係，仍無法判斷造成變化的實際原因。</p>
           </div>
@@ -262,5 +302,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/effects.js"></script>
 </body>
 </html>
